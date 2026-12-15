@@ -13,6 +13,8 @@ class DateInfo(BaseModel):
 
 
 class CalendarEvent(BaseModel):
+    # First, so the model decides whether there is an event before filling in details
+    is_event: bool = Field(description="False if the image does not show a calendar event")
     name: str = Field(description="Event title")
     date: DateInfo
     location: str | None = Field(description="Where the event is, or null if not shown")

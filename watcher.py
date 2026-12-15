@@ -18,7 +18,7 @@ from openai import OpenAI
 from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
 
-from extractor import extract_event
+from extractor import NotAnEventError, extract_event
 from google_calendar import create_event
 from utils import is_image
 
@@ -105,13 +105,18 @@ class ScreenshotHandler(FileSystemEventHandler):
             print(f"  Event created: {created.get('htmlLink')}")
 
             print(f"  Moved to: {move_into(file_path, PROCESSED_FOLDER)}")
+            return
+        except NotAnEventError:
+            print("  Skipped: no event found in this image")
         except Exception as error:  # Keep the watcher alive whatever goes wrong
             print(f"  Error processing {file_path.name}: {error}")
-            if file_path.exists():
-                try:
-                    print(f"  Moved to: {move_into(file_path, FAILED_FOLDER)}")
-                except OSError as move_error:
-                    print(f"  Could not move to {FAILED_FOLDER.name}/: {move_error}")
+
+        # Not an event, or something failed: set the image aside in failed/
+        if file_path.exists():
+            try:
+                print(f"  Moved to: {move_into(file_path, FAILED_FOLDER)}")
+            except OSError as move_error:
+                print(f"  Could not move to {FAILED_FOLDER.name}/: {move_error}")
 
 
 def start_watcher(watch_windows_folder: bool = True) -> None:

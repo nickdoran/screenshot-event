@@ -9,7 +9,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from extractor import extract_event
+from extractor import NotAnEventError, extract_event
 from google_calendar import create_event
 
 
@@ -28,7 +28,11 @@ def main() -> None:
 
     load_dotenv()
 
-    event = extract_event(args.image)
+    try:
+        event = extract_event(args.image)
+    except NotAnEventError as error:
+        parser.exit(1, f"{error}\n")
+
     print("Extracted event:")
     print(event.model_dump_json(indent=2))
 
