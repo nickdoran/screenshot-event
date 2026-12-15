@@ -1,0 +1,13 @@
+# Virtual environment and caches
+.venv/
+__pycache__/
+
+# Secrets: OpenAI key, Google OAuth client and saved login
+.env
+*.json
+
+# Personal screenshots
+Images/
+
+# Personal notes
+claude-code-project-prompt.txt
