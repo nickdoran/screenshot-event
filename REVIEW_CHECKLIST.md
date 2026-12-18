@@ -41,11 +41,11 @@ cd D:\Projects\screenshot-event
 
 **Understand**
 
-- [ ] `BaseModel` is Pydantic's base class; `DateInfo` and `CalendarEvent` inherit its methods (line 5, 15)
-- [ ] `name: type` declares a field, and Pydantic enforces the type when an object is created
-- [ ] `= Field(description=...)` adds a note, not a default, so every field is still **required**
-- [ ] The descriptions are sent to OpenAI as part of the schema (hints for the AI)
-- [ ] `date: DateInfo` nests one model inside another (line 19)
+- [x] `BaseModel` is Pydantic's base class; `DateInfo` and `CalendarEvent` inherit its methods (line 5, 15)
+- [x] `name: type` declares a field, and Pydantic enforces the type when an object is created
+- [x] `= Field(description=...)` adds a note, not a default, so every field is still **required**
+- [x] The descriptions are sent to OpenAI as part of the schema (hints for the AI)
+- [x] `date: DateInfo` nests one model inside another (line 19)
 - [ ] `location: str | None` means text or `None` (null) (line 20)
 - [ ] `is_event` is listed first on purpose, so the AI decides "is this an event?" before filling in details (lines 16-17)
 
@@ -61,13 +61,16 @@ DateInfo(**{**d, "start_hour": 99})     # works! Types are checked, ranges are n
 DateInfo.model_json_schema()          # the schema that gets sent to OpenAI
 ```
 
-- [ ] Ran the experiments above
+- [x] Ran the experiments above
 
 **Check yourself**
 
 - [ ] What does Pydantic check, and what does it _not_ check?
+      Pydantic checks the objects property type, to the hinted property type in the schema. It doesn't check if value is valid for what its supposed to hold
 - [ ] Is `location` required? What values can it hold?
-- [ ] Where else in the project is this class used? (Hint: `extractor.py` and `google_calendar.py`)
+      Location is not required. it can hold a str or None.
+- [ ] Where else in the project is this class used? (Hint: `extractor.
+py` and `google_calendar.py`)
 
 ---
 
