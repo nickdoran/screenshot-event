@@ -8,7 +8,7 @@ A background watcher notices new screenshots, sends each one to OpenAI's vision 
 
 ## How it works
 
-1. `watcher.py` watches `Images/` and your Windows `Pictures/Screenshots` folder (found automatically, including when Pictures is in OneDrive). New screenshots are copied into `Images/`.
+1. `watcher.py` watches `Images/` and your screenshots folder, found automatically: on Windows `Pictures/Screenshots` (including when Pictures is in OneDrive), on macOS the Desktop or the folder chosen in the Screenshot app (`Cmd+Shift+5` > Options). New screenshots are copied into `Images/`.
 2. `extractor.py` sends the image to OpenAI (`gpt-5.4-mini` by default, configurable with `OPENAI_MODEL`) using Structured Outputs, so the reply always matches the `CalendarEvent` model in `schemas.py`.
 3. `google_calendar.py` logs in with Google OAuth and creates the event in your primary calendar.
 4. The image moves to `Images/processed/`, or to `Images/failed/` if it isn't an event or something went wrong.
@@ -40,7 +40,7 @@ Watch for screenshots continuously:
 python watcher.py
 ```
 
-Then press `Win+Shift+S` and capture an event, or save an image into `Images/`. Press `Ctrl+C` to stop.
+Then press `Win+Shift+S` (macOS: `Cmd+Shift+4`) and capture an event, or save an image into `Images/`. Press `Ctrl+C` to stop.
 
 Process a single image:
 
