@@ -129,6 +129,7 @@ print(base64.b64decode(enc) == raw)   # True
 
 - [x] `DEFAULT_MODEL` is a pinned snapshot; `OPENAI_MODEL` in `.env` overrides it (line 12, 51)
 - [x] Why pin a model: results don't change silently (and the original model was retired)
+- [x] `PROMPT` holds the instructions; `{today}` is filled in with today's date (lines 14-34, 48)
 - [x] The prompt's rules: is_event, missing years, 24-hour time, IANA time zones, location format, default end time
 - [x] `NotAnEventError` is a custom error type based on `ValueError` (line 37)
 - [x] `client = client or OpenAI()` reuses a client if one is given (the watcher passes one), otherwise creates one. `OpenAI()` reads `OPENAI_API_KEY` from the environment (line 47)
