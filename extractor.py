@@ -54,7 +54,8 @@ def extract_event(image_path: Path | str, client: OpenAI | None = None) -> Calen
                 "role": "user",
                 "content": [
                     {"type": "input_text", "text": prompt},
-                    {"type": "input_image", "image_url": encode_image(image_path)},
+                    {"type": "input_image",
+                     "image_url": encode_image(image_path)},
                 ],
             }
         ],

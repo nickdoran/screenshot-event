@@ -57,7 +57,8 @@ def find_screenshots_folder() -> Path:
                 r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders",
             ) as key:
                 pictures = winreg.QueryValueEx(key, "My Pictures")[0]
-            candidates.append(Path(os.path.expandvars(pictures)) / "Screenshots")
+            candidates.append(
+                Path(os.path.expandvars(pictures)) / "Screenshots")
         except OSError:
             pass
         candidates.append(Path.home() / "Pictures" / "Screenshots")
@@ -157,7 +158,8 @@ class ScreenshotHandler(NewImageHandler):
             try:
                 print(f"  Moved to: {move_into(file_path, FAILED_FOLDER)}")
             except OSError as move_error:
-                print(f"  Could not move to {FAILED_FOLDER.name}/: {move_error}")
+                print(
+                    f"  Could not move to {FAILED_FOLDER.name}/: {move_error}")
 
 
 def start_watcher(watch_screenshots_folder: bool = True) -> None:
@@ -165,13 +167,15 @@ def start_watcher(watch_screenshots_folder: bool = True) -> None:
     IMAGES_FOLDER.mkdir(exist_ok=True)
 
     observer = Observer()
-    observer.schedule(ScreenshotHandler(IMAGES_FOLDER), str(IMAGES_FOLDER), recursive=False)
+    observer.schedule(ScreenshotHandler(IMAGES_FOLDER),
+                      str(IMAGES_FOLDER), recursive=False)
     print(f"Watching: {IMAGES_FOLDER}")
 
     if watch_screenshots_folder:
         screenshots = find_screenshots_folder()
         if screenshots.exists():
-            observer.schedule(CopyToImagesHandler(screenshots), str(screenshots), recursive=False)
+            observer.schedule(CopyToImagesHandler(screenshots),
+                              str(screenshots), recursive=False)
             print(f"Watching: {screenshots}")
         else:
             print(f"Warning: screenshots folder not found ({screenshots}).")
