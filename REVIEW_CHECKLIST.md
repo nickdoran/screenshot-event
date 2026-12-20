@@ -65,11 +65,11 @@ DateInfo.model_json_schema()          # the schema that gets sent to OpenAI
 
 **Check yourself**
 
-- [ ] What does Pydantic check, and what does it _not_ check?
+- [x] What does Pydantic check, and what does it _not_ check?
       Pydantic checks the objects property type, to the hinted property type in the schema. It doesn't check if value is valid for what its supposed to hold
-- [ ] Is `location` required? What values can it hold?
+- [x] Is `location` required? What values can it hold?
       Location is not required. it can hold a str or None.
-- [ ] Where else in the project is this class used? (Hint: `extractor.
+- [x] Where else in the project is this class used? (Hint: `extractor.
 py` and `google_calendar.py`)
 
 ---
@@ -78,10 +78,10 @@ py` and `google_calendar.py`)
 
 **Understand**
 
-- [ ] `IMAGE_MIME_TYPES` maps file extensions to MIME types (labels that say what kind of file it is) (line 5)
-- [ ] `is_image()` decides by file **extension** only, not by the file's contents (line 15)
-- [ ] `encode_image()` reads the file's bytes, converts them to base64 text, and wraps them in a data URL: `data:image/png;base64,...` (line 20)
-- [ ] Unknown extensions fall back to `image/png` (line 23)
+- [x] `IMAGE_MIME_TYPES` maps file extensions to MIME types (labels that say what kind of file it is) (line 5)
+- [x] `is_image()` decides by file **extension** only, not by the file's contents (line 15)
+- [x] `encode_image()` reads the file's bytes, converts them to base64 text, and wraps them in a data URL: `data:image/png;base64,...` (line 20)
+- [x] Unknown extensions fall back to `image/png` (line 23)
 
 **Try it**
 
@@ -114,12 +114,12 @@ print(len(raw), "bytes ->", len(url), "characters")
 print(base64.b64decode(enc) == raw)   # True
 ```
 
-- [ ] Ran the experiments above
+- [x] Ran the experiments above
 
 **Check yourself**
 
-- [ ] Why do we turn the image into base64 instead of sending the file as it is?
-- [ ] What would happen if you renamed `notes.txt` to `notes.png`?
+- [x] Why do we turn the image into base64 instead of sending the file as it is?
+- [x] What would happen if you renamed `notes.txt` to `notes.png`?
 
 ---
 
@@ -127,16 +127,15 @@ print(base64.b64decode(enc) == raw)   # True
 
 **Understand**
 
-- [ ] `DEFAULT_MODEL` is a pinned snapshot; `OPENAI_MODEL` in `.env` overrides it (line 12, 51)
-- [ ] Why pin a model: results don't change silently (and the original model was retired)
-- [ ] `PROMPT` holds the instructions; `{today}` is filled in with today's date (lines 14-34, 48)
-- [ ] The prompt's rules: is_event, missing years, 24-hour time, IANA time zones, location format, default end time
-- [ ] `NotAnEventError` is a custom error type based on `ValueError` (line 37)
-- [ ] `client = client or OpenAI()` reuses a client if one is given (the watcher passes one), otherwise creates one. `OpenAI()` reads `OPENAI_API_KEY` from the environment (line 47)
-- [ ] `client.responses.parse(...)` sends the prompt and the image in one request (lines 50-63)
-- [ ] `text_format=CalendarEvent` does two jobs: sends the schema to OpenAI, and turns the reply into a `CalendarEvent` object
-- [ ] `response.output_parsed` is already a `CalendarEvent` object, not text or a dictionary (line 65)
-- [ ] Two failure cases: no output (the model refused) → `ValueError`; not an event → `NotAnEventError` (lines 66-69)
+- [x] `DEFAULT_MODEL` is a pinned snapshot; `OPENAI_MODEL` in `.env` overrides it (line 12, 51)
+- [x] Why pin a model: results don't change silently (and the original model was retired)
+- [x] The prompt's rules: is_event, missing years, 24-hour time, IANA time zones, location format, default end time
+- [x] `NotAnEventError` is a custom error type based on `ValueError` (line 37)
+- [x] `client = client or OpenAI()` reuses a client if one is given (the watcher passes one), otherwise creates one. `OpenAI()` reads `OPENAI_API_KEY` from the environment (line 47)
+- [x] `client.responses.parse(...)` sends the prompt and the image in one request (lines 50-63)
+- [x] `text_format=CalendarEvent` does two jobs: sends the schema to OpenAI, and turns the reply into a `CalendarEvent` object
+- [x] `response.output_parsed` is already a `CalendarEvent` object, not text or a dictionary (line 65)
+- [x] Two failure cases: no output (the model refused) → `ValueError`; not an event → `NotAnEventError` (lines 66-69)
 
 **Try it** (uses one small OpenAI call; creates no calendar event)
 
